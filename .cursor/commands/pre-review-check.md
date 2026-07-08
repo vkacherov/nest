@@ -1,6 +1,6 @@
 # Pre-Review Check
 
-Review the current uncommitted changes (git diff) against .cursor/rules/nestjs-conventions.mdc. Do NOT fix anything yet, report only.
+Review the current uncommitted changes (git diff) against .cursor/rules/nestjs-conventions.md. Do NOT fix anything yet, report only.
 
 Check for, and report pass/fail on each:
 
