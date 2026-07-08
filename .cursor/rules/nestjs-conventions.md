@@ -10,12 +10,16 @@ Follow these rules when adding or changing code in this repo. Reference implemen
 
 ## Where code belongs
 
-| Change type | Location | Commit scope |
-|-------------|----------|--------------|
-| Framework API / runtime | `packages/<package>/` | `common`, `core`, `microservices`, `express`, `fastify`, `socket.io`, `ws`, `testing`, `websockets` |
-| Example app | `sample/NN-name/src/` | `sample/NN` (e.g. `sample/01`) |
-| Integration test app | `integration/<name>/src/` | package scope of behavior under test |
-| Cross-package layout | any | `packaging` |
+
+| Change type             | Location                  | Commit scope                                                                                        |
+| ----------------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
+| Framework API / runtime | `packages/<package>/`     | `common`, `core`, `microservices`, `express`, `fastify`, `socket.io`, `ws`, `testing`, `websockets` |
+| Example app             | `sample/NN-name/src/`     | `sample/NN` (e.g. `sample/01`)                                                                      |
+| Integration test app    | `integration/<name>/src/` | package scope of behavior under test                                                                |
+| Cross-package layout    | any                       | `packaging`                                                                                         |
+
+
+
 
 ## 1. Feature module file layout
 
@@ -61,6 +65,8 @@ export class CatsModule {}
 - Import other modules when you need their exported providers.
 - Export providers other modules must consume.
 
+
+
 ## 2. Provider / controller decorator patterns
 
 **Providers (services, pipes, guards used as providers):**
@@ -92,11 +98,14 @@ export class CatsController {
 ```
 
 Rules:
+
 - Always `@Injectable()` on DI-managed classes; always `@Controller('route')` on HTTP handlers.
 - Inject dependencies via constructor with `private readonly` — never instantiate services with `new`.
 - Import decorators from `@nestjs/common`; bootstrap with `NestFactory` from `@nestjs/core`.
 - DTOs are plain classes in `dto/`; use `class-validator` decorators when validating input.
 - Apply route-level concerns with `@UseGuards`, `@UsePipes`, `@UseInterceptors` on controller or handler.
+
+
 
 ## 3. Commit message format
 
@@ -111,9 +120,14 @@ sample/01: add roles guard example
 **Types:** `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `sample`
 
 **Subject rules:**
+
 - Imperative present tense: "add handler" not "added" or "adds"
 - Lowercase first letter; no trailing period
 - Every line ≤ 100 characters (matches code wrap)
+- Subject casing enforced by commitlint (subject-case rule): must be entirely 
+  lowercase, or fully sentence-case/start-case/pascal-case/upper-case — 
+  mixing cases within the subject (e.g. one capitalized proper noun) fails 
+  the hook
 
 **Body/footer (optional):** motivation + contrast with prior behavior; `Closes #123`; breaking
 changes start with `BREAKING CHANGE:`.
@@ -128,21 +142,28 @@ changes start with `BREAKING CHANGE:`.
 - Run `npm run lint` and fix issues; use `npm run lint:fix` for auto-fixable warnings.
 - Match surrounding code: imports, naming, and file organization in the package you touch.
 
+
+
 ## 5. Test requirements
 
 **Every feature or bug fix must include one or more specs.** No untested production changes.
 
 ### Where test files live
 
-| Area | Test location | Runner |
-|------|---------------|--------|
-| `packages/*` | `packages/<pkg>/test/` mirroring source path | Mocha + Chai (`npm run test`) |
+
+| Area                        | Test location                                 | Runner                                |
+| --------------------------- | --------------------------------------------- | ------------------------------------- |
+| `packages/*`                | `packages/<pkg>/test/` mirroring source path  | Mocha + Chai (`npm run test`)         |
 | `sample/*`, `integration/*` | Colocated `<name>.spec.ts` beside source file | Jest in samples; Mocha in integration |
 
+
 Examples:
+
 - `packages/common/services/console-logger.service.ts` → `packages/common/test/services/logger.service.spec.ts`
 - `packages/core/injector/injector.ts` → `packages/core/test/injector/injector.spec.ts`
 - `sample/01-cats-app/src/cats/cats.service.ts` → `sample/01-cats-app/src/cats/cats.service.spec.ts`
+
+
 
 ### What to test
 
@@ -177,6 +198,8 @@ describe('CatsService', () => {
   });
 });
 ```
+
+
 
 ### Pre-PR checklist
 
